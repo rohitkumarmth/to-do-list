@@ -128,24 +128,24 @@ export function CalendarView() {
   return (
     <div className="space-y-6">
       {/* Main Calendar White Studio Surface (Reference Image 2) */}
-      <div className="tf-card p-5 sm:p-7 space-y-5">
+      <div className="tf-card p-3.5 sm:p-7 space-y-4 sm:space-y-5 overflow-hidden">
         {/* Header Row: Mini Date Tile + Month Title + Royal Blue CTA */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-[#EBF1FF] dark:bg-blue-950/60 border border-[#1459F5]/10 flex flex-col items-center justify-center shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#EBF1FF] dark:bg-blue-950/60 border border-[#1459F5]/10 flex flex-col items-center justify-center shrink-0">
               <span className="text-[10px] font-semibold uppercase tracking-wide text-[#1459F5] dark:text-blue-400 leading-none">
                 {format(now, 'MMM')}
               </span>
-              <span className="mt-0.5 text-[18px] font-bold font-mono tabular-nums text-[#1459F5] dark:text-blue-300 leading-none">
+              <span className="mt-0.5 text-[17px] sm:text-[18px] font-bold font-mono tabular-nums text-[#1459F5] dark:text-blue-300 leading-none">
                 {format(now, 'd')}
               </span>
             </div>
 
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white leading-tight">
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white leading-tight truncate">
                 {format(anchorDate, 'MMMM yyyy')}
               </h1>
-              <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500 font-mono tabular-nums">
+              <p className="mt-0.5 text-[11px] sm:text-xs text-slate-400 dark:text-slate-500 font-mono tabular-nums truncate">
                 {rangeSubtitle}
               </p>
             </div>
@@ -154,7 +154,7 @@ export function CalendarView() {
           <button
             type="button"
             onClick={() => openCreateTask({ dueDate: selectedDateStr })}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-xs font-semibold shadow-[0_4px_14px_rgba(20,89,245,0.24)] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-xs font-semibold shadow-[0_4px_14px_rgba(20,89,245,0.24)] transition-colors whitespace-nowrap self-start sm:self-auto shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Add task</span>
@@ -162,8 +162,8 @@ export function CalendarView() {
         </div>
 
         {/* Underline Filter Tabs & Navigation Pill Controls (Reference Image 2) */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-white/[0.06] pb-3">
-          <div className="flex items-center gap-5 overflow-x-auto">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-slate-100 dark:border-white/[0.06] pb-3">
+          <div className="flex items-center gap-4 sm:gap-5 overflow-x-auto pb-1 md:pb-0">
             {(
               [
                 { id: 'all', label: 'All tasks' },
@@ -178,7 +178,7 @@ export function CalendarView() {
                   key={tab.id}
                   type="button"
                   onClick={() => setFilterTab(tab.id)}
-                  className={`pb-2.5 -mb-3 text-xs font-semibold transition-colors relative whitespace-nowrap ${
+                  className={`pb-2 text-xs font-semibold transition-colors relative whitespace-nowrap shrink-0 ${
                     active
                       ? 'text-[#1459F5] dark:text-blue-400'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -250,11 +250,11 @@ export function CalendarView() {
         </div>
 
         {/* Soft Lavender-Blue Weekday Header Pill Bar (Reference Image 2) */}
-        <div className="grid grid-cols-7 rounded-xl bg-[#EDF3FF] dark:bg-blue-950/40 py-2.5">
+        <div className="grid grid-cols-7 rounded-xl bg-[#EDF3FF] dark:bg-blue-950/40 py-2 sm:py-2.5">
           {weekdayHeaders.map((dayName) => (
             <div
               key={dayName}
-              className="text-center text-xs font-semibold text-[#1459F5] dark:text-blue-300"
+              className="text-center text-[10px] sm:text-xs font-semibold text-[#1459F5] dark:text-blue-300"
             >
               {dayName}
             </div>
@@ -276,9 +276,9 @@ export function CalendarView() {
                 <div
                   key={iso}
                   onClick={() => setSelectedDateStr(iso)}
-                  className={`group ${
-                    viewMode === 'week' ? 'min-h-[240px]' : 'min-h-[118px]'
-                  } p-2 sm:p-2.5 flex flex-col cursor-pointer transition-colors ${
+                  className={`group min-w-0 ${
+                    viewMode === 'week' ? 'min-h-[160px] sm:min-h-[240px]' : 'min-h-[76px] sm:min-h-[118px]'
+                  } p-1 sm:p-2.5 flex flex-col cursor-pointer transition-colors ${
                     isSelected
                       ? 'bg-[#F5F8FF] dark:bg-blue-950/25'
                       : isWeekend && isCurrentMonth
@@ -288,9 +288,9 @@ export function CalendarView() {
                           : 'bg-[#F8F9FB] dark:bg-[#111318] text-slate-400'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center justify-between mb-1 sm:mb-1.5">
                     <span
-                      className={`w-6 h-6 rounded-full text-[11px] font-mono tabular-nums flex items-center justify-center transition-colors ${
+                      className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full text-[10px] sm:text-[11px] font-mono tabular-nums flex items-center justify-center transition-colors shrink-0 ${
                         isToday
                           ? 'bg-[#1459F5] text-white font-bold shadow-[0_2px_8px_rgba(20,89,245,0.35)]'
                           : isWeekend && isCurrentMonth

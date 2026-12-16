@@ -411,17 +411,17 @@ export function PomodoroView() {
   return (
     <div className="space-y-6">
       {/* Deep Charcoal Focus Studio Shell (Reference Image 3) */}
-      <section className="rounded-[28px] bg-[#161618] text-white border border-white/[0.08] shadow-[0_18px_48px_rgba(15,23,42,0.22)] p-5 sm:p-7">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <section className="rounded-[24px] sm:rounded-[28px] bg-[#161618] text-white border border-white/[0.08] shadow-[0_18px_48px_rgba(15,23,42,0.22)] p-4 sm:p-7">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           {/* LEFT STUDIO COLUMN (7 cols): Segmented Pill Bar, Analog Pie Dial, Soundscape & Task Card */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-7 flex flex-col justify-between gap-6 min-w-0">
             {/* Top Segmented Pill Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full bg-[#0D0D0F] border border-white/[0.07]">
+              <div className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl sm:rounded-full bg-[#0D0D0F] border border-white/[0.07] max-w-full">
                 <button
                   type="button"
                   onClick={() => switchMode('focus')}
-                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                     mode === 'focus' && !showDurationsPanel
                       ? 'bg-[#E55B5B] text-white shadow-sm'
                       : 'text-slate-400 hover:text-white'
@@ -433,7 +433,7 @@ export function PomodoroView() {
                 <button
                   type="button"
                   onClick={() => switchMode('short_break')}
-                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                     mode === 'short_break' && !showDurationsPanel
                       ? 'bg-[#E55B5B] text-white shadow-sm'
                       : 'text-slate-400 hover:text-white'
@@ -445,7 +445,7 @@ export function PomodoroView() {
                 <button
                   type="button"
                   onClick={() => switchMode('long_break')}
-                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                     mode === 'long_break' && !showDurationsPanel
                       ? 'bg-[#E55B5B] text-white shadow-sm'
                       : 'text-slate-400 hover:text-white'
@@ -457,7 +457,7 @@ export function PomodoroView() {
                 <button
                   type="button"
                   onClick={() => setShowDurationsPanel((p) => !p)}
-                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                     showDurationsPanel
                       ? 'bg-[#E55B5B] text-white shadow-sm'
                       : 'text-slate-400 hover:text-white'
@@ -471,14 +471,14 @@ export function PomodoroView() {
 
             {/* Inline Custom Durations Panel (when Settings pill active) */}
             {showDurationsPanel ? (
-              <div className="my-4 p-6 rounded-2xl bg-[#0D0D0F] border border-white/[0.08] space-y-5 max-w-md mx-auto w-full">
+              <div className="my-4 p-4 sm:p-6 rounded-2xl bg-[#0D0D0F] border border-white/[0.08] space-y-5 max-w-md mx-auto w-full">
                 <div>
                   <h2 className="text-base font-bold text-white">Timer Intervals</h2>
                   <p className="text-xs text-slate-400 mt-0.5">
                     Customize your Pomodoro session and break lengths in minutes.
                   </p>
                 </div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label className="block text-[11px] text-slate-400 mb-1.5">Focus (min)</label>
                     <input
@@ -533,7 +533,7 @@ export function PomodoroView() {
             ) : (
               /* Signature Analog Radial Pie-Wedge Dial (Reference Image 3) */
               <div className="flex flex-col items-center justify-center py-2">
-                <div className="relative w-64 h-64 sm:w-[276px] sm:h-[276px]">
+                <div className="relative w-52 h-52 min-[360px]:w-60 min-[360px]:h-60 sm:w-[276px] sm:h-[276px]">
                   <svg viewBox="0 0 300 300" className="w-full h-full">
                     <defs>
                       <linearGradient id="coralPieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -591,23 +591,23 @@ export function PomodoroView() {
                 </div>
 
                 {/* Tabular Time Display */}
-                <div className="mt-2 text-4xl font-semibold font-mono tabular-nums tracking-tight text-white/95">
+                <div className="mt-2 text-3xl sm:text-4xl font-semibold font-mono tabular-nums tracking-tight text-white/95">
                   {minutesDisplay}:{secondsDisplay}
                 </div>
                 {linkedTask && (
-                  <p className="mt-1 text-xs text-[#F29B9B] font-medium truncate max-w-xs">
+                  <p className="mt-1 text-xs text-[#F29B9B] font-medium truncate max-w-full px-2">
                     Focusing on: {linkedTask.title}
                   </p>
                 )}
 
                 {/* Primary Controls */}
-                <div className="mt-5 flex items-center gap-3">
+                <div className="mt-5 flex items-center justify-center gap-2.5 sm:gap-3 w-full">
                   <button
                     type="button"
                     onClick={handleReset}
                     title="Reset timer"
                     aria-label="Reset timer"
-                    className="w-11 h-11 rounded-xl bg-[#0D0D0F] border border-white/10 hover:border-white/25 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#0D0D0F] border border-white/10 hover:border-white/25 text-slate-300 hover:text-white flex items-center justify-center transition-colors shrink-0"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -615,7 +615,7 @@ export function PomodoroView() {
                   <button
                     type="button"
                     onClick={() => setIsRunning((r) => !r)}
-                    className="inline-flex items-center gap-2 px-9 py-3 rounded-xl bg-[#E55B5B] hover:bg-[#D94A4A] text-white text-sm font-semibold shadow-[0_8px_22px_rgba(229,91,91,0.32)] transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-9 py-2.5 sm:py-3 rounded-xl bg-[#E55B5B] hover:bg-[#D94A4A] text-white text-xs sm:text-sm font-semibold shadow-[0_8px_22px_rgba(229,91,91,0.32)] transition-all whitespace-nowrap"
                   >
                     {isRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                     <span>{isRunning ? 'Pause session' : 'Start session'}</span>

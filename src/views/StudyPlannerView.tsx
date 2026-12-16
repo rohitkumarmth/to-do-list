@@ -192,27 +192,27 @@ export function StudyPlannerView() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div className="min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
             Study Planner
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             Track subjects, syllabus chapters, exam countdowns, daily hours, and revision schedules.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 max-w-full">
           <button
             type="button"
             onClick={() => setShowStudyAi((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-medium whitespace-nowrap transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg border text-xs font-medium whitespace-nowrap transition-colors ${
               showStudyAi
                 ? 'bg-[#EDF3FF] dark:bg-blue-950/60 border-[#1459F5]/40 dark:border-blue-700 text-[#1459F5] dark:text-blue-300'
                 : 'border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#16181D] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>{showStudyAi ? 'Hide AI Study Assistant' : 'AI Study Assistant'}</span>
           </button>
           {studySubjects.length > 0 && (
@@ -224,18 +224,18 @@ export function StudyPlannerView() {
                 setLogDate(todayStr);
                 setLogModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
             >
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-3.5 h-3.5 shrink-0" />
               <span>Log Study Hours</span>
             </button>
           )}
           <button
             type="button"
             onClick={() => setSubjectModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-xs font-medium whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-xs font-medium whitespace-nowrap"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-3.5 h-3.5 shrink-0" />
             <span>Add Subject</span>
           </button>
         </div>
@@ -247,8 +247,8 @@ export function StudyPlannerView() {
       )}
 
       {/* Study Progress Dashboard KPIs */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 tf-card">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="p-4 sm:p-5 tf-card min-w-0">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Syllabus Completion
           </div>
@@ -260,7 +260,7 @@ export function StudyPlannerView() {
           </div>
         </div>
 
-        <div className="p-5 tf-card">
+        <div className="p-4 sm:p-5 tf-card min-w-0">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Today&apos;s Study Hours
           </div>
@@ -272,7 +272,7 @@ export function StudyPlannerView() {
           </div>
         </div>
 
-        <div className="p-5 tf-card">
+        <div className="p-4 sm:p-5 tf-card min-w-0">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Total Hours Logged
           </div>
@@ -284,7 +284,7 @@ export function StudyPlannerView() {
           </div>
         </div>
 
-        <div className="p-5 tf-card">
+        <div className="p-4 sm:p-5 tf-card min-w-0">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Next Exam
           </div>
@@ -573,7 +573,7 @@ export function StudyPlannerView() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0">
+                        <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
                           <select
                             aria-label={`Status for ${topic.title}`}
                             value={topic.status}
@@ -582,7 +582,7 @@ export function StudyPlannerView() {
                                 status: e.target.value as StudyTopicStatus,
                               })
                             }
-                            className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200"
+                            className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 max-w-full"
                           >
                             {Object.entries(STATUS_LABELS).map(([k, label]) => (
                               <option key={k} value={k}>
@@ -600,7 +600,7 @@ export function StudyPlannerView() {
                                 nextRevisionDate: e.target.value || null,
                               })
                             }
-                            className="px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200"
+                            className="px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 max-w-full"
                           />
 
                           <button

@@ -160,9 +160,9 @@ export function TasksListView({ mode }: { mode: ListMode }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-[26px] sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white break-words">
             {headingMap[mode].title}
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-slate-400 dark:text-slate-500">
@@ -182,7 +182,7 @@ export function TasksListView({ mode }: { mode: ListMode }) {
               categoryId: selectedCategoryId ?? undefined,
             })
           }
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-xs font-semibold shadow-[0_4px_14px_rgba(20,89,245,0.22)] transition-colors whitespace-nowrap self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-xs font-semibold shadow-[0_4px_14px_rgba(20,89,245,0.22)] transition-colors whitespace-nowrap self-start sm:self-auto shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add Task</span>
@@ -190,8 +190,8 @@ export function TasksListView({ mode }: { mode: ListMode }) {
       </div>
 
       {/* Filter & Sort Toolbar */}
-      <div className="tf-card p-3.5 flex flex-wrap items-center gap-2.5">
-        <div className="relative flex-1 min-w-[200px]">
+      <div className="tf-card p-3 sm:p-3.5 flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div className="relative w-full sm:w-auto sm:flex-1 sm:min-w-[200px]">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"

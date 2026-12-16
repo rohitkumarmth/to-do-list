@@ -347,13 +347,13 @@ export function DashboardView() {
   return (
     <div className="space-y-6">
       {/* Hero Greeting Row — Signature ChronoTask Two-Tone Display Header */}
-      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <h1 className="text-[28px] sm:text-[34px] leading-tight tracking-tight font-display">
+      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <h1 className="text-[24px] sm:text-[34px] leading-tight tracking-tight font-display min-w-0 break-words">
           <span className="text-slate-400 dark:text-slate-500 font-normal">{greeting}, </span>
           <span className="text-slate-950 dark:text-white font-semibold">{firstName}</span>
         </h1>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => setActiveView('ai-assistant')}
@@ -378,9 +378,9 @@ export function DashboardView() {
         {/* LEFT COLUMN (5 cols): To-Do List + Reminder Card */}
         <div className="lg:col-span-5 flex flex-col gap-5">
           {/* Card 1: To do list */}
-          <div className="tf-card p-6 flex flex-col flex-1">
-            <div className="flex items-center justify-between pb-3.5 border-b-2 border-slate-900 dark:border-slate-100">
-              <h2 className="text-[20px] font-bold tracking-tight text-slate-950 dark:text-white">
+          <div className="tf-card p-4 sm:p-6 flex flex-col flex-1">
+            <div className="flex items-center justify-between gap-2 pb-3.5 border-b-2 border-slate-900 dark:border-slate-100">
+              <h2 className="text-[18px] sm:text-[20px] font-bold tracking-tight text-slate-950 dark:text-white truncate">
                 To do list
               </h2>
               <button
@@ -651,10 +651,10 @@ export function DashboardView() {
             </div>
 
             {/* Obsidian Dark Activity Concentric Ring Card (Reference Image 1) */}
-            <div className="sm:col-span-7 rounded-[24px] p-6 bg-[#0B0C0E] text-white border border-white/[0.07] shadow-[0_10px_28px_rgba(15,23,42,0.16)] flex flex-col justify-between min-h-[246px]">
-              <div className="flex items-center justify-between mb-3">
+            <div className="sm:col-span-7 rounded-[24px] p-4 sm:p-6 bg-[#0B0C0E] text-white border border-white/[0.07] shadow-[0_10px_28px_rgba(15,23,42,0.16)] flex flex-col justify-between min-h-[246px]">
+              <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="text-[15px] font-semibold tracking-tight">Activity</span>
-                <div className="flex items-center gap-3 text-xs">
+                <div className="flex items-center gap-3 text-xs shrink-0">
                   <button
                     type="button"
                     onClick={() => setActivityPeriod('weekly')}
@@ -680,8 +680,8 @@ export function DashboardView() {
                 </div>
               </div>
 
-              <div className="flex-1 rounded-2xl bg-[#141518] border border-white/[0.05] px-4 py-3.5 flex items-center justify-between gap-3">
-                <div className="space-y-2.5 min-w-0">
+              <div className="flex-1 rounded-2xl bg-[#141518] border border-white/[0.05] px-3.5 sm:px-4 py-3.5 flex items-center justify-between gap-2 sm:gap-3 overflow-hidden">
+                <div className="space-y-2.5 min-w-0 flex-1">
                   <div className="flex items-start gap-2.5">
                     <span className="w-[3px] h-8 rounded-full bg-[#F59E0B] mt-0.5 shrink-0" />
                     <div className="min-w-0">
@@ -731,7 +731,7 @@ export function DashboardView() {
                 {/* 3 Concentric Progress Rings */}
                 <svg
                   viewBox="0 0 136 136"
-                  className="w-[128px] h-[128px] sm:w-[136px] sm:h-[136px] shrink-0"
+                  className="w-[104px] h-[104px] min-[375px]:w-[120px] min-[375px]:h-[120px] sm:w-[136px] sm:h-[136px] shrink-0"
                   aria-label="Activity progress rings"
                 >
                   {renderRing(56, activityData.hours.pct, '#F59E0B')}
@@ -743,9 +743,9 @@ export function DashboardView() {
           </div>
 
           {/* Bottom Wide Card: Tabbed Task Progress Overview (Reference Image 1) */}
-          <div className="tf-card p-6 flex-1">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[16px] font-bold tracking-tight text-slate-950 dark:text-white">
+          <div className="tf-card p-4 sm:p-6 flex-1 min-w-0">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <h2 className="text-[16px] font-bold tracking-tight text-slate-950 dark:text-white truncate">
                 Tasks overview
               </h2>
               <button
@@ -753,14 +753,14 @@ export function DashboardView() {
                 onClick={() => openCreateTask({ dueDate: todayStr })}
                 aria-label="Add task"
                 title="Add new task"
-                className="w-7 h-7 rounded-full border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-white/5 transition-colors"
+                className="w-7 h-7 rounded-full border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-white/5 transition-colors shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* Underline Filter Tabs */}
-            <div className="flex items-center gap-5 border-b border-slate-100 dark:border-white/[0.06] mb-3">
+            <div className="flex items-center gap-4 sm:gap-5 border-b border-slate-100 dark:border-white/[0.06] mb-3 overflow-x-auto">
               {(
                 [
                   { id: 'upcoming', label: 'Upcoming', count: stats.upcomingList.length },

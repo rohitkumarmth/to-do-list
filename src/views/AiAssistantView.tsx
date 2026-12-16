@@ -564,42 +564,42 @@ export function AiAssistantView() {
   return (
     <div className="space-y-5">
       {/* Header + Mode Switcher */}
-      <div className="flex flex-col gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col gap-3.5 sm:gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#1459F5] dark:text-blue-400" />
-              <span>AI Productivity Assistant</span>
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
+              <Sparkles className="w-5 h-5 text-[#1459F5] dark:text-blue-400 shrink-0" />
+              <span className="truncate">AI Productivity Assistant</span>
             </h1>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               Manage tasks in natural language, plan your day, break down projects, and analyze real
               workspace progress with approval-first safety.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
             <button
               type="button"
               onClick={() => setMobileHistoryOpen(true)}
-              className="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200"
+              className="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap"
             >
-              <History className="w-3.5 h-3.5" />
+              <History className="w-3.5 h-3.5 shrink-0" />
               <span>History</span>
             </button>
             <button
               type="button"
               onClick={handleClearConversation}
               disabled={messages.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 whitespace-nowrap"
             >
-              <Eraser className="w-3.5 h-3.5" />
+              <Eraser className="w-3.5 h-3.5 shrink-0" />
               <span>Clear Chat</span>
             </button>
           </div>
         </div>
 
         {/* Mode Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <div className="flex items-center gap-1.5 overflow-x-auto max-w-full pb-1.5">
           {MODES.map((m) => {
             const Icon = m.icon;
             const active = mode === m.id;
@@ -608,13 +608,13 @@ export function AiAssistantView() {
                 key={m.id}
                 type="button"
                 onClick={() => setMode(m.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-colors border ${
+                className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors border ${
                   active
                     ? 'bg-[#1459F5] border-[#1459F5] text-white shadow-xs'
                     : 'bg-white dark:bg-[#16181D] border-black/[0.06] dark:border-white/[0.08] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span>{m.label}</span>
               </button>
             );
@@ -843,19 +843,19 @@ export function AiAssistantView() {
                       </button>
                     ))}
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-col sm:flex-row gap-2">
                     <input
                       type="text"
                       value={analyticsQuestion}
                       onChange={(e) => setAnalyticsQuestion(e.target.value)}
                       placeholder="Ask a custom question about your productivity..."
-                      className="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
+                      className="flex-1 min-w-0 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
                     />
                     <button
                       type="button"
                       disabled={runningTool}
                       onClick={() => handleRunAnalytics()}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-xs font-medium disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-xs font-medium disabled:opacity-50 shrink-0"
                     >
                       {runningTool ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -898,8 +898,8 @@ export function AiAssistantView() {
               {/* Conversational Thread Card */}
               <div className="tf-card flex flex-col min-h-[520px] max-h-[calc(100vh-15rem)] overflow-hidden">
                 {/* Thread Header */}
-                <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
-                  <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">
+                <div className="px-3.5 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+                  <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate min-w-0">
                     {activeConversation?.title || 'New Conversation'}
                   </div>
                   <div className="text-[11px] font-mono tabular-nums text-slate-400 shrink-0">
@@ -908,7 +908,7 @@ export function AiAssistantView() {
                 </div>
 
                 {/* Messages Scroll Area */}
-                <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
+                <div className="flex-1 overflow-y-auto px-3.5 sm:px-5 py-4 sm:py-5 space-y-5">
                   {loadingMessages ? (
                     <div className="py-12 flex items-center justify-center gap-2 text-xs text-slate-400">
                       <Loader2 className="w-4 h-4 animate-spin text-[#1459F5]" />

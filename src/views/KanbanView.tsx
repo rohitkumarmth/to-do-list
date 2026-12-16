@@ -49,9 +49,9 @@ export function KanbanView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-[26px] sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
             Kanban Board
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-slate-400 dark:text-slate-500">
@@ -59,12 +59,12 @@ export function KanbanView() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 max-w-full">
           <select
             aria-label="Filter board by project"
             value={projectFilter}
             onChange={(e) => setProjectFilter(e.target.value)}
-            className="px-3 py-2 text-xs font-medium rounded-xl border border-black/[0.07] dark:border-white/10 bg-white dark:bg-[#16181D] text-slate-700 dark:text-slate-200"
+            className="max-w-full px-3 py-2 text-xs font-medium rounded-xl border border-black/[0.07] dark:border-white/10 bg-white dark:bg-[#16181D] text-slate-700 dark:text-slate-200"
           >
             <option value="all">All Projects</option>
             {projects.map((p) => (
@@ -78,7 +78,7 @@ export function KanbanView() {
             aria-label="Filter board by priority"
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="px-3 py-2 text-xs font-medium rounded-xl border border-black/[0.07] dark:border-white/10 bg-white dark:bg-[#16181D] text-slate-700 dark:text-slate-200"
+            className="max-w-full px-3 py-2 text-xs font-medium rounded-xl border border-black/[0.07] dark:border-white/10 bg-white dark:bg-[#16181D] text-slate-700 dark:text-slate-200"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -90,7 +90,7 @@ export function KanbanView() {
           <button
             type="button"
             onClick={() => openCreateTask({ status: 'todo' })}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-xs font-semibold shadow-[0_4px_12px_rgba(20,89,245,0.22)] transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-xs font-semibold shadow-[0_4px_12px_rgba(20,89,245,0.22)] transition-colors whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Task</span>

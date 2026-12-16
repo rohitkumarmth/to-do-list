@@ -86,7 +86,7 @@ function TaskFlowShell() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F6F8] dark:bg-[#0D0F12] text-slate-900 dark:text-slate-100 flex">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#F5F6F8] dark:bg-[#0D0F12] text-slate-900 dark:text-slate-100 flex">
       <Sidebar
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
@@ -94,13 +94,13 @@ function TaskFlowShell() {
         onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 max-w-full flex flex-col">
         <TopBar
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onToggleNotifications={() => setNotificationsOpen((prev) => !prev)}
         />
 
-        <main className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+        <main className="flex-1 w-full min-w-0 max-w-[1360px] mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-7">
           {error && (
             <div className="mb-6 p-3.5 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200/80 dark:border-red-900 flex items-center justify-between gap-4 text-sm text-red-700 dark:text-red-300">
               <span>{error}</span>
@@ -142,7 +142,7 @@ function TaskFlowShell() {
       {/* Toast Stack */}
       {toasts.length > 0 && (
         <div
-          className={`fixed right-5 z-50 flex flex-col gap-2 max-w-sm ${
+          className={`fixed left-3 right-3 sm:left-auto sm:right-5 z-50 flex flex-col gap-2 sm:max-w-sm ${
             activeView !== 'ai-assistant' ? 'bottom-16' : 'bottom-5'
           }`}
         >

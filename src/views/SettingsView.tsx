@@ -243,17 +243,17 @@ export function SettingsView() {
 
   return (
     <div className="space-y-8 max-w-4xl">
-      <div className="pb-5 border-b border-slate-200 dark:border-slate-800">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+      <div className="pb-5 border-b border-slate-200 dark:border-slate-800 min-w-0">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           Settings
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           Manage your profile, security, workspace defaults, categories, notifications, and data export.
         </p>
       </div>
 
       {/* Profile Management */}
-      <section className="p-6 tf-card">
+      <section className="p-4 sm:p-6 tf-card">
         <h2 className="text-base font-semibold text-slate-900 dark:text-white">Profile</h2>
         {profileError && (
           <div className="mt-3 p-2.5 rounded-lg bg-red-50 dark:bg-red-950/50 text-xs text-red-700 dark:text-red-300">
@@ -299,7 +299,7 @@ export function SettingsView() {
       </section>
 
       {/* Change Password */}
-      <section className="p-6 tf-card">
+      <section className="p-4 sm:p-6 tf-card">
         <h2 className="text-base font-semibold text-slate-900 dark:text-white">
           {user?.hasPassword ? 'Change Password' : 'Set Account Password'}
         </h2>
@@ -371,7 +371,7 @@ export function SettingsView() {
       </section>
 
       {/* Workspace Preferences & Notifications */}
-      <section className="p-6 tf-card">
+      <section className="p-4 sm:p-6 tf-card">
         <h2 className="text-base font-semibold text-slate-900 dark:text-white">
           Workspace Preferences & Notifications
         </h2>
@@ -428,7 +428,7 @@ export function SettingsView() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             <div>
               <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Pomodoro Focus (min)
@@ -532,7 +532,7 @@ export function SettingsView() {
       </section>
 
       {/* Manage Categories */}
-      <section className="p-6 tf-card space-y-4">
+      <section className="p-4 sm:p-6 tf-card space-y-4">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">
             Task Categories
@@ -548,7 +548,7 @@ export function SettingsView() {
             value={newCatName}
             onChange={(e) => setNewCatName(e.target.value)}
             placeholder="New category name..."
-            className="flex-1 min-w-[200px] px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
+            className="w-full sm:w-auto sm:flex-1 sm:min-w-[200px] px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
           />
           <div className="flex items-center gap-1.5">
             {CATEGORY_COLORS.slice(0, 6).map((c) => (
@@ -655,7 +655,7 @@ export function SettingsView() {
       </section>
 
       {/* Data Export & Account Session */}
-      <section className="p-6 tf-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="p-4 sm:p-6 tf-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">
             Data Export & Account

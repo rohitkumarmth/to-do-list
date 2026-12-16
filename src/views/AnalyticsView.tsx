@@ -205,8 +205,8 @@ export function AnalyticsView() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-[26px] sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+      <div className="min-w-0">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
           Productivity Analytics
         </h1>
         <p className="mt-1 text-xs sm:text-sm text-slate-400 dark:text-slate-500">
@@ -215,9 +215,9 @@ export function AnalyticsView() {
       </div>
 
       {/* Signature Dark Studio Hero Row: Activity Rings + 4-Week Coral Consistency Heatmap */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 rounded-[24px] bg-[#0B0C0E] text-white border border-white/[0.08] p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-4 w-full sm:w-auto">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div className="lg:col-span-7 rounded-[24px] bg-[#0B0C0E] text-white border border-white/[0.08] p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6 overflow-hidden">
+          <div className="space-y-4 w-full sm:w-auto min-w-0">
             <div>
               <h2 className="text-base font-bold">Workspace Performance Rings</h2>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -225,28 +225,28 @@ export function AnalyticsView() {
               </p>
             </div>
 
-            <div className="grid grid-cols-3 sm:grid-cols-1 gap-3">
-              <div className="flex items-start gap-2.5">
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-3 sm:grid-cols-1 gap-3">
+              <div className="flex items-start gap-2.5 min-w-0">
                 <span className="w-[3px] h-9 rounded-full bg-[#F59E0B] mt-0.5 shrink-0" />
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] text-slate-400">Task Completion</div>
                   <div className="text-lg font-bold font-mono tabular-nums">
                     {summary.completionRate}%
                   </div>
                 </div>
               </div>
-              <div className="flex items-start gap-2.5">
+              <div className="flex items-start gap-2.5 min-w-0">
                 <span className="w-[3px] h-9 rounded-full bg-[#38BDF8] mt-0.5 shrink-0" />
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] text-slate-400">Focus &amp; Study Time</div>
                   <div className="text-lg font-bold font-mono tabular-nums">
                     {(summary.totalFocusHours + summary.totalStudyHours).toFixed(1)}h
                   </div>
                 </div>
               </div>
-              <div className="flex items-start gap-2.5">
+              <div className="flex items-start gap-2.5 min-w-0">
                 <span className="w-[3px] h-9 rounded-full bg-[#60A5FA] mt-0.5 shrink-0" />
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] text-slate-400">Habit Consistency</div>
                   <div className="text-lg font-bold font-mono tabular-nums">{summary.habitRate}%</div>
                 </div>
@@ -254,20 +254,20 @@ export function AnalyticsView() {
             </div>
           </div>
 
-          <svg viewBox="0 0 144 144" className="w-40 h-40 shrink-0" aria-label="Analytics rings">
+          <svg viewBox="0 0 144 144" className="w-32 h-32 sm:w-40 sm:h-40 shrink-0" aria-label="Analytics rings">
             {renderRing(60, summary.completionRate, '#F59E0B')}
             {renderRing(44, Math.min(100, Math.round(((summary.totalFocusHours + summary.totalStudyHours) / 20) * 100)), '#38BDF8')}
             {renderRing(28, summary.habitRate, '#60A5FA')}
           </svg>
         </div>
 
-        <div className="lg:col-span-5 rounded-[24px] bg-[#151517] text-white border border-white/[0.08] p-6 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
-            <div>
+        <div className="lg:col-span-5 rounded-[24px] bg-[#151517] text-white border border-white/[0.08] p-4 sm:p-6 flex flex-col justify-between gap-4 overflow-hidden">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
               <h2 className="text-base font-bold">Activity Heatmap</h2>
               <p className="text-[11px] text-slate-400">Last 28 days of tasks, focus &amp; habits</p>
             </div>
-            <span className="px-2.5 py-1 rounded-full border border-[#E55B5B]/40 text-[10px] font-semibold text-[#F29B9B]">
+            <span className="px-2.5 py-1 rounded-full border border-[#E55B5B]/40 text-[10px] font-semibold text-[#F29B9B] shrink-0 whitespace-nowrap">
               4 Weeks
             </span>
           </div>

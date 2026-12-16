@@ -3,6 +3,7 @@
   "appId": "1:409347166523:web:e119769057ec87e160a71e",
   "apiKey": "AIzaSyB19Li5LgPFv0yaCzSwU1n4db1n7SVJ7HI",
   "authDomain": "marine-guide-bvg3r.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-taskflowproducti-06a259e0-4760-4990-89d3-823acefb7c18",
   "storageBucket": "marine-guide-bvg3r.firebasestorage.app",
   "messagingSenderId": "409347166523",
   "measurementId": "",

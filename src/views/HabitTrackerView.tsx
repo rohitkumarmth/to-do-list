@@ -104,19 +104,19 @@ export function HabitTrackerView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div className="min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
             Habit Tracker
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             Build daily and weekly routines, monitor streaks, and visualize 30-day consistency.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-sm font-medium whitespace-nowrap self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1459F5] hover:bg-[#0E4AD8] text-white text-sm font-medium whitespace-nowrap self-start sm:self-auto shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>New Habit</span>
@@ -181,7 +181,7 @@ export function HabitTrackerView() {
             return (
               <div
                 key={habit.id}
-                className="p-5 tf-card space-y-4"
+                className="p-4 sm:p-5 tf-card space-y-4 overflow-hidden"
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="min-w-0">
@@ -199,7 +199,7 @@ export function HabitTrackerView() {
                         {habit.description}
                       </p>
                     )}
-                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                       <span className="capitalize">
                         {habit.frequency === 'daily'
                           ? 'Daily'
@@ -221,7 +221,7 @@ export function HabitTrackerView() {
                   </div>
 
                   {/* Interactive 7-day check buttons */}
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto max-w-full pb-0.5 md:shrink-0">
                     {last7Days.map((day) => {
                       const iso = format(day, 'yyyy-MM-dd');
                       const done = logSet.has(iso);
@@ -232,7 +232,7 @@ export function HabitTrackerView() {
                           type="button"
                           onClick={() => toggleHabitLog(habit.id, iso)}
                           title={`${habit.name} — ${format(day, 'EEE, MMM d')}`}
-                          className={`flex flex-col items-center justify-center w-10 h-12 rounded-lg border text-[10px] transition-colors ${
+                          className={`flex flex-col items-center justify-center w-9 sm:w-10 h-11 sm:h-12 shrink-0 rounded-lg border text-[10px] transition-colors ${
                             done
                               ? 'border-transparent text-white font-semibold'
                               : isCurrentDay
@@ -257,7 +257,7 @@ export function HabitTrackerView() {
                       type="button"
                       onClick={() => deleteHabit(habit.id)}
                       aria-label={`Delete ${habit.name}`}
-                      className="ml-2 p-2 rounded-lg text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
+                      className="ml-1 sm:ml-2 p-2 shrink-0 rounded-lg text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
