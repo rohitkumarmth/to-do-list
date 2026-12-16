@@ -1,0 +1,6 @@
+{
+  "name": "TaskFlow",
+  "description": "Smart personal productivity and task management platform with projects, study planner, Pomodoro focus timer, habit tracker, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
